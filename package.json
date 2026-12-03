@@ -1,7 +1,0 @@
-{
-  "name": "akbota-portfolio",
-  "private": true,
-  "scripts": {
-    "dev": "npx serve ."
-  }
-}
