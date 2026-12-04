@@ -1,0 +1,30 @@
+flowchart LR
+    subgraph Browser["Browser"]
+        HTML["HTML pages"]
+        CSS["style.css"]
+        NAV["nav.js"]
+        I18N["i18n.js"]
+    end
+    subgraph Server["InfinityFree server"]
+        JSON["lang JSON files: kk, ru, en, tr"]
+        IMG["assets: images"]
+        subgraph Private["Protected area (PHP)"]
+            LOGIN["login.php"]
+            VIDEOS["videos.php"]
+            STREAM["stream.php"]
+            SESSION[("Session")]
+            FILES[("Video files")]
+        end
+    end
+    HTML --> CSS
+    HTML --> NAV
+    HTML --> I18N
+    I18N -->|loads| JSON
+    HTML -->|shows| IMG
+    HTML -->|private link| LOGIN
+    LOGIN -->|creates| SESSION
+    LOGIN -->|redirect| VIDEOS
+    VIDEOS -->|checks| SESSION
+    VIDEOS --> STREAM
+    STREAM -->|checks| SESSION
+    STREAM -->|reads| FILES

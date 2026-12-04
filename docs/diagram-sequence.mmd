@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant J as i18n.js
+    participant S as Server (InfinityFree)
+    V->>B: Open education.html
+    B->>S: GET education.html
+    S-->>B: Page loaded
+    B->>J: Start language manager
+    J->>J: Read ?lang, localStorage, browser language
+    J->>S: GET lang/kk.json
+    S-->>J: Kazakh texts
+    J->>B: Replace texts, set lang="kk"
+    V->>B: Click EN
+    B->>J: setLanguage("en")
+    J->>S: GET lang/en.json
+    S-->>J: English texts
+    J->>B: Update texts, title, meta, lang="en"
+    J->>J: Save "en" in localStorage
+    B-->>V: Same page in English
