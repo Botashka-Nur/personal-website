@@ -564,3 +564,38 @@ body {
   background-attachment: fixed;
   min-height: 100vh;
 }
+
+.form {
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+}
+.form label {
+  font-weight: 600;
+}
+.form input {
+  padding: 10px 12px;
+  border: 1px solid #c5cfdd;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+.form-error {
+  max-width: 420px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fdecec;
+  color: #9b1c1c;
+}
+.video-grid {
+  display: grid;
+  gap: 24px;
+  margin: 24px 0;
+}
+.video-grid video {
+  width: 100%;
+  max-width: 720px;
+  max-height: 70vh;
+  border-radius: 8px;
+  background: #000;
+}
