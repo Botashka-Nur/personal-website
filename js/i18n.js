@@ -5,6 +5,10 @@
   var FALLBACK = 'en';
   var DEFAULT = 'kk';
   var STORAGE_KEY = 'lang';
+  var scriptEl = document.currentScript;
+  var LANG_BASE = scriptEl && scriptEl.src
+    ? scriptEl.src.replace(/js\/i18n\.js.*$/, 'lang/')
+    : 'lang/';
 
   var page = document.body.getAttribute('data-page') || 'home';
 
@@ -84,7 +88,7 @@
 
   function load(code) {
     if (cache[code]) return Promise.resolve(cache[code]);
-    return fetch('lang/' + code + '.json')
+    return fetch(LANG_BASE + code + '.json')
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
