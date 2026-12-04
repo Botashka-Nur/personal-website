@@ -558,3 +558,9 @@ a:hover {
   border-radius: 8px;
   display: block;
 }
+
+body {
+  background: linear-gradient(160deg, #eaf1fb 0%, #96b0e5 45%, #e2eafd 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
